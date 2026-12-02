@@ -73,8 +73,8 @@ const milestonesAvailable = [
   { name: "Solo ToB", fn: hasVerified("solo_tob"), points: 3 },
   { name: "Gold Speedrun Trophy", fn: hasVerified("gold_speedrun"), points: 1 },
   {
-    name: "Diamond Speedrun Trophy",
-    fn: hasVerified("diamond_speedrun"),
+    name: "Platinum Speedrun Trophy",
+    fn: hasVerified("platinum_speedrun"),
     points: 2,
   },
 ];
