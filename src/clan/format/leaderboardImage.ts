@@ -74,7 +74,7 @@ const columns: ColumnDef[] = [
   },
   {
     align: "right",
-    header: "Rank",
+    header: "Tier",
     value: (player) =>
       String(player.summary.rank.current).padStart(4).padStart(12, "·"),
     width: (w) => w * 0.25,

@@ -1,7 +1,7 @@
 import Format from "#clan/format/index.js";
 import Notify from "#notify/notify.js";
 import Rank from "#clan/rank/rank.js";
-import TopFive from "#clan/rank/topfive.js";
+import Icons from "#clan/rank/icons.js";
 import temple from "#clan/temple.js";
 import { normalizeRsn } from "#utils/names";
 import {
@@ -61,7 +61,7 @@ async function leaderboard() {
   }
 
   players.sort(byRank);
-  players = await TopFive.apply(players);
+  players = await Icons.apply(players);
 
   await Notify.rankChange(players);
 
