@@ -62,12 +62,8 @@ interface ColumnDef {
 
 const columns: ColumnDef[] = [
   {
+    before: (player, rank) => `${rank}`.padStart(2),
     align: "left",
-    icon: (player) => ({
-      path: getIconPath(player.summary.rank.icon),
-      width: 24,
-      height: 24,
-    }),
     header: "Player",
     value: (player) => player.rsn,
     width: (w) => w * 0.25,
@@ -75,8 +71,13 @@ const columns: ColumnDef[] = [
   {
     align: "right",
     header: "Tier",
+    icon: (player) => ({
+      path: getIconPath(player.summary.rank.icon),
+      width: 24,
+      height: 24,
+    }),
     value: (player) =>
-      String(player.summary.rank.current).padStart(4).padStart(12, "·"),
+      String("").padStart(4).padStart(12, "·"),
     width: (w) => w * 0.25,
   },
   {
@@ -150,19 +151,25 @@ async function renderBoard(canvas: Canvas.Canvas, players: PlayerRank[]) {
 
       const y = yStart + HEADER_LINE_HEIGHT + (j + 1) * TEXT_LINE_HEIGHT;
 
+      const before = "before" in column && column.before(player, j+1);
+      if (before) {
+        const textWidth = context.measureText(before).width;
+        context.fillText(before, columnXStart - textWidth - 8, y);
+      }
+
       const icon = "icon" in column && column.icon(player);
       if (icon) {
         const image = await Canvas.loadImage(icon.path);
         context.drawImage(
           image,
-          columnXStart - icon.width - 8,
+          columnXEnd - icon.width,
           y - icon.height + 4,
           icon.width,
           icon.height,
         );
       }
 
-      const text = column.value(player);
+      const text = column.value(player, j);
       const textWidth = context.measureText(text).width;
       const x = textAlign({
         textWidth,
