@@ -5,9 +5,8 @@ import { normalizeRsn } from "#utils/names";
 async function apply(ranks: PlayerRank[]) {
   const taken = new Set();
 
-  for (const player of ranks) {
-    if (player.summary.rank.current > 5) continue;
-
+  for (let i = 0; i < 5; i++) {
+    const player = ranks[i]!;
     const playerName = normalizeRsn(player.rsn);
     const preferredIcon = await getPlayerIcon(playerName);
 
